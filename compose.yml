@@ -1,0 +1,16 @@
+services:
+  portfolio:
+    build:
+      context: ./src
+    ports:
+     - "5173:5173" # Vite default ports
+    volumes:
+      - ./src:/src
+      - /src/node_modules
+
+  generate_pdf:
+    build:
+      context: ./generate_pdf
+    volumes:
+      - ./src:/src
+      - ./cv:/cv

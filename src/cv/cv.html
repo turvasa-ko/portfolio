@@ -7,7 +7,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Tatu Tallavaara - CV</title>
         <link rel="stylesheet" type="text/css" href="cv_style.css">
-        <script src="script.js" defer></script>
+        <link rel="stylesheet" type="text/css" href="pdf_style.css" media="print">
+        <script src="../script.ts" defer></script>
     </head>
 
 
@@ -19,8 +20,8 @@
         <div class="row">
 
             <div class="column">
-                <a href="index.html" class="icon">
-                    <img src="icons/home_hover.png">
+                <a href="../portfolio/portfolio.html" class="icon">
+                    <img src="../icons/portfolio_icon.svg">
                 </a>
 
                 <h1>Tatu E. Tallavaara</h1>
@@ -28,16 +29,21 @@
                 <nav>
                     <a class="button" href="#education">Education</a>
                     <a class="button" href="#work">Work Experience</a>
+                    <a class="button" href="#others">Background</a>
                     <a class="button" href="#skills">Skills</a>
                 </nav>
             </div>
 
             <div class="column">
                 <div class="profile_image">
-                    <img src="images/profile_young.png">
+                    <img src="../images/profile_young.png">
                 </div>
             </div>
-                    </div>
+
+            <a href="cv-suomi.html" class="language_icon">
+                <img src="../flags/finland_flag.png">
+            </a>
+        </div>
 
         <div class="row">
 
@@ -56,10 +62,10 @@
             <div class="contact_column">
                 <a href="https://github.com/turvasa-ko" class="contact_item" target="_blank">
                     <img 
-                        src="icons/cv-github.png" 
+                        src="../icons/cv-github.png" 
                         alt="GitHub"
-                        onmouseover="this.src='icons/cv-github_hover.png';"
-                        onmouseout="this.src='icons/cv-github.png';"
+                        onmouseover="this.src='../icons/cv-github_hover.png';"
+                        onmouseout="this.src='../icons/cv-github.png';"
                     >
                 </a>
             </div>
@@ -68,10 +74,10 @@
             <div class="contact_column">
                 <a href="https://www.linkedin.com/in/tatu-tallavaara-106410228/" class="contact_item" target="_blank">
                     <img 
-                        src="icons/cv-linkedin.png" 
+                        src="../icons/cv-linkedin.png" 
                         alt="LinkedIn"
-                        onmouseover="this.src='icons/cv-linkedin_hover.png';"
-                        onmouseout="this.src='icons/cv-linkedin.png';"
+                        onmouseover="this.src='../icons/cv-linkedin_hover.png';"
+                        onmouseout="this.src='../icons/cv-linkedin.png';"
                     >
                 </a>
             </div>
@@ -88,8 +94,39 @@
         <!-- Education section -->
         <section id="education">
             <h2>Education</h2>
-            
-            <!-- University -->
+             
+
+            <!-- Master's Degree -->
+            <div class="info">
+
+                <!-- Info -->
+                <div class="info_row">
+                    <div class="info_column">
+                        <h3>Master's degree of Computer Science and Engineering, University of Oulu</h3>
+                    </div>
+                    
+                    <div class="info_column">
+                        <h4>2026-(2028)</h4>
+                    </div>
+                </div>
+
+                <!-- Details -->
+                <div class="info_row">
+                    <p>
+                        Focused on the field of <u>Cybersecurity</u>. Obtained basics from <u>ethical hacking</u>, and 
+                        <u>Windows</u> and <u>Linux</u> environments. 
+                    </p>
+                </div>
+
+                <div class="info_row">
+                    <a href="https://opintopolku.fi/koski/opinnot/95121b4d69d34e8d9dca26d2da1d2b52" target="_blank" id="studyinfo">
+                        My Studyinfo
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- Bachelor's Degree -->
             <div class="info">
 
                 <!-- Info -->
@@ -99,7 +136,7 @@
                     </div>
                     
                     <div class="info_column">
-                        <h4>2023-(2026)</h4>
+                        <h4>2023-2026</h4>
                     </div>
                 </div>
 
@@ -107,19 +144,20 @@
                 <div class="info_row">
                     <p>
                         Gained strong foundations in <u>programming</u>, <u>mathematics</u> and 
-                        <u>data structures</u>. Currently exploring <u>Cybersecurity</u> as a 
-                        focus for my master’s studies.
+                        <u>data structures</u>. Sparked intrest to <u>Red Teaming</u>.
                     </p>
                 </div>
 
                 <div class="info_row">
-                    <a href="https://opintopolku.fi/koski/opinnot/2c82088e33174a5797b3c4510c61a45d" target="_blank" id="studyinfo">My Studyinfo</a>
+                    <a href="https://oulurepo.oulu.fi/items/8af7d7ac-1739-45b7-8ddb-111b4e99b1d4" target="_blank" id="studyinfo">
+                        Bachelor Thesis: Composing and testing of security statement for Denver SWC-156MK2 smartwatch
+                    </a>
                 </div>
             </div>
 
 
             <!-- Upper Secondary school -->
-            <div class="info">
+            <div class="info" id="lukio">
 
                 <!-- Info -->
                 <div class="info_row">
@@ -153,20 +191,20 @@
                 <!-- Info -->
                 <div class="info_row">
                     <div class="info_column">
-                        <h3>Pizzeria Di Mare – Cashier / Pizza driver</h3>
+                        <h3>Pizzeria Di Mare – Waiter</h3>
                     </div>
                     
                     <div class="info_column">
-                        <h4>Kemi (2022, June – November and 2025, May - December)</h4>
+                        <h4>Kemi (2022, June – November | 2025, May - 2026, December)</h4>
                     </div>
                 </div>
 
                 <!-- Details -->
                 <div class="info_row">
                     <p>
-                        Managed customer service tasks, including taking orders and serving meals 
-                        in the restaurant. Delivered orders promptly and ensured customer 
-                        satisfaction during deliveries. 
+                        Managed <u>customer service</u> tasks, including taking orders and serving meals 
+                        in the restaurant. Ensured customer satisfaction with <u>politiness</u>, 
+                        <u>respectfulness</u> and deep <u>human understanding</u>. 
                     </p>
                 </div>
             </div>
@@ -195,7 +233,7 @@
                     </p>
                 </div>
             </div>
-
+        
 
 
             <!-- Kivikon koulu -->
@@ -225,6 +263,60 @@
 
 
 
+
+        <!-- Others -->
+        <section id="others">
+            <h2>Background</h2>
+             
+            <!-- Futsal -->
+            <div class="info">
+                <div class="info_row">
+                    <div class="info_column">
+                        <h3>Semi-pro athlete, futsal</h3>
+                    </div>
+
+                    <div class="info_column">
+                        <h4>2023-2027</h4>
+                    </div>
+                </div>
+
+                <!-- Details -->
+                <div class="info_row">
+                    <p>
+                        Played 4 seasons on Finnish futsal league as goalkeeper. Selected to the 
+                        Finnish B National team for the <u>FISU Futsal University World Cup</u> on 2026 
+                        summer. Participated twice on Finnish futsal <u>A National Team</u> camp.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Army -->
+            <div class="info">
+                <div class="info_row">
+                    <div class="info_column">
+                        <h3>Military service</h3>
+                    </div>
+
+                    <div class="info_column">
+                        <h4>Ivalo, 2023 (January-June)</h4>
+                    </div>
+                </div>
+
+                <!-- Details -->
+                <div class="info_row">
+                    <p>
+                        Survived extreme winter conditions with limited food, water and 
+                        clothing supplies. Endured particularly harsh physical operations. 
+                        <u>Concentarted</u> on tedious tasks for multiple hours in a row. Engaged 
+                        to <u>team work</u> in silent and dark environments.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+
+
         <!-- Skills -->
         <section id="skills">
 
@@ -233,14 +325,17 @@
 
             <ul class="skills">
                 <li>
-                    Proficient in <u>Python</u> and <u>Java</u>, with working knowledge of <u>Rust</u>, 
-                    <u>JavaScript</u>, <u>HTML</u> and <u>Assembly</u>
+                    Fundamentals in ethical hacking including <u>port scanning</u>, <u>exploitation</u> and <u>penetration testing</u>
                 </li>
                 <li>
-                    Experience with algorithms and data structures, <u>Linux</u> environments and <u>Git</u>
+                    Experience with algorithms and data structures, <u>Linux</u> and <u>Windows</u> environments, <u>Docker</u> and <u>Git</u>
                 </li>
                 <li>
-                    Backend development using <u>FastAPI</u> with <u>PostgreSQL</u> and <u>SQLite</u>
+                    Proficient in <u>Python</u>, <u>Rust</u> and <u>Java</u>, with working knowledge of <u>TypeScript</u>, 
+                    <u>JavaScript</u>, <u>HTML</u> and <u>C++</u>
+                </li>
+                <li>
+                    Backend development using <u>FastAPI</u> and <u>SQLAlchemy</u> with <u>PostgreSQL</u> and <u>SQLite</u>
                 </li>
                 <li>
                     System <u>optimization</u>, <u>debugging</u> and <u>testing</u> to improve performance 
@@ -257,11 +352,11 @@
                 <div class="language_box">
                     <div class="language_row">
                         Finnish
-                        <img src="flags/finland_flag.png" class="flag">
+                        <img src="../flags/finland_flag.png" class="flag">
                     </div>
 
                     <div class="language_row">
-                        <img src="meters/language_meter_1.png">
+                        <img src="../meters/language_meter_1.png">
                     </div>
                 </div>
 
@@ -270,11 +365,11 @@
                 <div class="language_box">
                     <div class="language_row">
                         English
-                        <img src="flags/britain_flag.png.jpg" class="flag">
+                        <img src="../flags/britain_flag.jpg" class="flag">
                     </div>
 
                     <div class="language_row">
-                        <img src="meters/language_meter_2.png">
+                        <img src="../meters/language_meter_2.png">
                     </div>
                 </div>
     
@@ -283,11 +378,11 @@
                 <div class="language_box">
                     <div class="language_row">
                         Swedish
-                        <img src="flags/sweden_flag.png.jpg" class="flag">
+                        <img src="../flags/sweden_flag.jpg" class="flag">
                     </div>
 
                     <div class="language_row">
-                        <img src="meters/language_meter_3.png">
+                        <img src="../meters/language_meter_3.png">
                     </div>
                 </div>
 
@@ -296,11 +391,37 @@
                 <div class="language_box">
                     <div class="language_row">
                         Arabic
-                        <img src="flags/arab_flag.png" class="flag">
+                        <img src="../flags/arab_flag.png" class="flag">
                     </div>
 
                     <div class="language_row">
-                        <img src="meters/language_meter_4.png">
+                        <img src="../meters/language_meter_4.png">
+                    </div>
+                </div>
+ 
+
+                <!-- Turkish -->
+                <div class="language_box">
+                    <div class="language_row">
+                        Turkish
+                        <img src="../flags/turkish_flag.jpg" class="flag">
+                    </div>
+
+                    <div class="language_row">
+                        <img src="../meters/language_meter_4.png">
+                    </div>
+                </div>
+
+
+                <!-- Kurdish -->
+                <div class="language_box">
+                    <div class="language_row">
+                        Kurdish
+                        <img src="../flags/kurdish_flag.png" class="flag">
+                    </div>
+
+                    <div class="language_row">
+                        <img src="../meters/language_meter_4.png">
                     </div>
                 </div>
             </div>
@@ -313,9 +434,9 @@
     <footer>
         <p>© 2026 Tatu Tallavaara</p>
 
-        <a href="cv/tatu-tallavaara_cv.pdf" download id="download">
+        <a href="/cv/tatu-tallavaara_cv.pdf" download id="download">
             Download the boring PDF
-            <img src="icons/download.png">
+            <img src="../icons/download.png">
         </a>
     </footer>
 

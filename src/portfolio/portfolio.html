@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <!-- Head -->
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Tatu Tallavaara - Portfolio</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" type="text/css" href="portfolio_style.css">
+        <script src="../script.ts" defer></script>
+    </head>
+
+
+
+    <!-- Headers -->
+    <header>
+
+        <div class="row">
+
+            <!-- Column 1-->
+            <div class="column">
+                <a href="../cv/cv.html" class="icon">
+                    <img src="../icons/cv_icon.svg">
+                </a>
+
+                <h1>Tatu E. Tallavaara</h1>
+                <p>Computer Science and Engineering student | Cybersecurity</p>
+
+                <nav>
+                    <a class="button" href="#about">About</a>
+                    <a class="button" href="#skills">Skills</a>
+                    <a class="button" href="#projects">Projects</a>
+                    <a class="button" href="#story">My Story</a>
+                    <a class="button" href="#contact">Contact</a>
+                </nav>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="column">
+                <div class="profile_image">
+                    <img src="../images/profile_old.png">
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+
+    <!-- Body -->
+    <body>
+
+        <!-- About Me -section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <p>
+                Hey there! I'm Tatu, a first-year CSE Master's student at the University of Oulu 
+                focusing on Cybersecurity, yet I'm always curious about software developmen new 
+                technologies and learning cool stuff. Take a quick look at my projects and 
+                skills to see what I'm passionate about!
+            </p>
+        </section>
+
+
+        <!-- Skills -section -->
+        <section id="skills">
+            <h2>Skills</h2>
+            
+            <!-- Skill buttons -->
+            <div id="skill_buttons">
+                <button class="skill_button" id="programming_languages_button" onmouseenter="show_skills('PROGRAMMING_LANGUAGES')">Programming Languages</button>
+                <button class="skill_button" id="frameworks_button"            onmouseenter="show_skills('FRAMEWORKS')">Frameworks</button>
+                <button class="skill_button" id="others_button"                onmouseenter="show_skills('OTHERS')">Complementary Skills</button>
+                <button class="skill_button" id="languages_button"             onmouseenter="show_skills('LANGUAGES')">Languages</button>
+            </div>
+            
+            <!-- Skill container -->
+            <div id="skill_container"></div>
+            <div id="skill_level"></div>
+
+        </section>
+
+
+        <!-- My Projects -section -->
+        <section id="projects">
+            <h2>Projects</h2>
+
+            <div class="project">
+
+                <div class="progress">
+                    <h3>AiTo - Dash and Dine</h3>
+                    <span class="in_progress">Donated</span>
+                </div>
+
+                <p>
+                    Interactive endless platform runner with Finnish Christmas theme. Developed
+                    for AiTo Fresh restaurant located at Helsinki.
+                </p>
+                <button class="button" onclick="window.open('https://github.com/turvasa-ko/aito-dash-and-dine', '_blank');">Repository</button>
+            </div>
+
+            <div class="project">
+
+                <div class="progress">
+                    <h3>Photo Diary</h3>
+                    <span class="in_progress">Finished</span>
+                </div>
+
+                <p>
+                    Simple Android based diary for daily images. Implemented during Mobile Computing course.
+                </p>
+                <button class="button" onclick="window.open('https://github.com/turvasa/mobile-computing', '_blank');">Repository</button>
+            </div>
+
+            <div class="project">
+                <div class="progress">
+                    <h3>TT-project</h3>
+                    <span class="in_progress">In Progress</span>
+                </div>
+
+                <p>
+                    Ambitious self-hosting project to eradicate the necessity for Google's products. Check 
+                    the repo for the current progress...
+                </p>
+                <button class="button" onclick="window.open('https://github.com/turvasa-ko/tt-project', '_blank')">Repository</button>
+            </div>
+        </section>
+
+
+        <!-- My Story -section-->
+         <section id="story">
+            <h2>My Story</h2>
+            <p>
+                Ever since I was a child, I've been fascinated by technology. My first real exposure computers came in middle school, 
+                when we practiced to use one and learned built simple circuits. This inspired me to choose optional subjects 
+                in high school like Computers Handcraft and Electricity Handcraft, where I first got to try coding.
+                We first started with trivial Arduino projects and Scratch games, and even though they were basic, I found 
+                them incredibly fun and rewarding.
+                <br><br>
+                In upper secondary school, I was determined to take my first "real" coding class. I enroller in an optional 
+                course that followed the Elementary Programming course from the Univeristy of Oulu. At the time, it felt extremely 
+                challenging, but I stuck with it. My growing interest in programming eventually led me to explore Cybersecurity, which 
+                quite literally opened my eyes to just how vulnerable out technology can be and how often privacy can be compomised. 
+                I am particularily interested in Red Teaming, while also recognizing the importance of writing secure and reliable code.
+            </p>
+         </section>
+
+
+        <!-- Contact Me -section -->
+        <section id="contact">
+            <h2>Contact Me</h2>
+
+            <div class="contact">
+
+                <!-- Email -->
+                <a href="mailto:tatu.tallavaara@gmail.com" class="contact_item">
+                    <img src="../icons/email.png" alt="Email">
+                    tatu.tallavaara@gmail.com
+                </a>
+
+                <!-- Phone -->
+                <a class="contact_item">
+                    <img src="../icons/phone.png" alt="Phone">
+                    +358 40 935 9525
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/turvasa-ko" class="contact_item" target="_blank">
+                    <img src="../icons/github.png" alt="GitHub">
+                    GitHub
+                </a>
+
+                <!-- LinkedIn -->
+                 <a href="https://www.linkedin.c/tatu-tallavaara-106410228/" class="contact_item" target="_blank">
+                    <img src="../icons/linkedin.png" alt="LinkedIn">
+                    LinkedIn
+                 </a>
+            </div>
+        </section>
+
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 Tatu Tallavaara</p>
+        </footer>
+
+    </body>
+</html>

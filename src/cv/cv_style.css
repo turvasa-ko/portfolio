@@ -14,14 +14,18 @@ body {
     background: #b5ea9f;
     color: #1f2937;
     line-height: 1.6;
+    padding-top: 250px;
     padding-bottom: 50px;
 }
+
+
 
 
 /* ------ Header ------- */
 
 header {
-    position: sticky;
+    position: fixed;
+    width: 100%;
     top: 0;
     z-index: 1000;
     text-align: center;
@@ -51,7 +55,10 @@ header {
 }
 
 
+
+
 /* -- Contact columns -- */
+
 .contact_column {
     display: flex;
     align-items: center;
@@ -68,7 +75,9 @@ header {
 }
 
 
+
 /* -- Links -- */
+
 .contact_column a {
     color: #d9f99d;
     text-decoration: none;
@@ -95,29 +104,35 @@ header {
 }
 
 
+
+
 /* --- Home Icon --- */
+
 .icon {
     position: absolute;
     top: 10px;
     left: 10px;
     display: block;
-    width: 64px;
-    height: 64px;
+    width: 100px;
+    height: auto;
 }
 
 .icon img {
     width: 100%;
-    height:  100%;
+    height:  auto;
     transition: transform 0.2s;
 }
 
 .icon:hover img {
-    content: url("icons/home_hover-filled.png");
+    content: url("/src/icons/portfolio_icon_hover.svg");
     transform: scale(1.1);
 }
 
 
+
+
 /* --- Profile picture --- */
+
 .profile_image {
     display: block;
     width: 200px;
@@ -133,12 +148,40 @@ header {
 }
 
 .profile_image img:hover {
-    content: url("images/profile_young-hover.png");
+    content: url("/src/images/profile_young-hover.png");
     transform: scale(0.95);
 }
 
 
+/* --- Language icon --- */
+
+.language_icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 90px;
+    height: auto;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 5px;
+    border: 2px solid #34472ca0;
+}
+
+.language_icon:hover {
+    transform: scale(0.9);
+}
+
+.language_icon img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.2s;
+}
+
+
+
 /* --- Text --- */
+
 header h1 {
     font-size: 3rem;
     font-family: "Cinzel", serif;
@@ -164,7 +207,7 @@ nav .button {
     margin: 0.5%;
     padding: 10px 20px;
     border-radius: 90px;
-    background: linear-gradient(90deg, #f6f33b90, #44d40690);
+    background: linear-gradient(90deg, #f5c71a95, #32cd3295);
     color: white;
     border: none;
     cursor: pointer;
@@ -174,7 +217,7 @@ nav .button {
 }
 
 nav .button:hover {
-    background: linear-gradient(150deg, #f6f33bc0, #44d406c0);
+    background: linear-gradient(150deg, #f5c71a, #32cd32);
     transform: translateY(-3px) scale(1.1);
 }
 
@@ -185,7 +228,7 @@ nav .button:hover {
 
 section {
     scroll-margin-top: var(--header-height);
-    width: 60%;
+    width: 70%;
     min-width: 900px;
     margin: 50px auto;
     padding: 80px 8%;
@@ -220,7 +263,7 @@ section h2::after {
     display: block;
     width: 100%;
     height: 4px;
-    background: linear-gradient(90deg, #d7f63b, #06d41b);
+    background: linear-gradient(90deg, #f5c71a, #32cd3299);
     display: block;
     margin-top: 6px;
     border-radius: 4px;
@@ -302,18 +345,19 @@ li::before {
 .languages {
     padding-top: 20px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
-    margin: center 30px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    justify-items: center;
+    gap: 20px;
 }
 
 .language_box {
-    width: 300px;
+    width: 100%;
     display: flex;
+    max-width: 300px;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    margin: 10px 30px;
+    margin: 0px;
     gap: 20px;
     background-color: #b5ea9f80;
     padding: 12px 20px;
@@ -346,7 +390,9 @@ li::before {
 
 
 
+
 /* ------- Footer ------- */
+
 footer {
     position: fixed;
     display: grid;
@@ -370,7 +416,9 @@ footer p {
 }
 
 
+
 /* --- Download --- */
+
 #download {
     display: flex;
     flex-wrap: wrap;
