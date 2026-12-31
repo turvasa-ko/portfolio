@@ -54,22 +54,22 @@ def image_to_base64(path):
 def add_images_to_header(header_template):
     header_template = header_template.replace(
         "HEADER_ICON",
-        image_to_base64("/src/icons/portfolio_icon.svg")
+        image_to_base64("/src/cv/icons/portfolio_icon.svg")
     )
 
     header_template = header_template.replace(
         "PROFILE_PICTURE",
-        image_to_base64("/src/images/profile_young.png")
+        image_to_base64("/src/cv/images/young.png")
     )
 
     header_template = header_template.replace(
         "GITHUB_ICON",
-        image_to_base64("/src/icons/cv-github.png")
+        image_to_base64("/src/cv/icons/github.svg")
     )
 
     header_template = header_template.replace(
         "LINKEDIN_ICON",
-        image_to_base64("/src/icons/cv-linkedin.png")
+        image_to_base64("/src/cv/icons/linkedin.svg")
     )
 
     return header_template

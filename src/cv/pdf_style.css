@@ -3,6 +3,7 @@
 @page {
     size: a4;
     margin: 42mm 12mm 20mm;
+    background: #b5ea9f;
 }
 
 
@@ -21,7 +22,7 @@ html {
 body {
     width: 100%;
     font-family: arial, helvetica, sans-serif;
-    background: white;
+    background: #b5ea9f;
     color: #1f2937;
     line-height: 1.4;
     padding: 0;
@@ -270,13 +271,13 @@ li::before {
     padding-top: 3mm;
     align-items: center;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    justify-content: center;
+    grid-template-columns: repeat(auto-fit, minmax(60mm, 1fr));
+    justify-content: space-between;
     gap: 3mm;
 }
 
 .language_box {
-    width: 100%;
+    width: 60mm;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -284,25 +285,29 @@ li::before {
     margin: 0;
     gap: 3mm;
     background: #b5ea9f80;
-    padding: 3mm 4mm;
+    padding: 3mm 2mm;
     border-radius: 2mm;
     border: 2px solid #34472ca0;
 }
 
 .language_row {
-    margin-left: 2mm;
-    flex: 1;
+    width: 100%;
+    position: flex;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-around;
+    gap: 30mm
 }
 
 .language_row .flag {
-    position: absolute;
-    margin-top: 0;
-    margin-right: 0;
     width: 10mm;
+    height: auto;
+}
+
+.language_row img {
+    width: 100%;
     height: auto;
 }
 

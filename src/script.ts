@@ -40,7 +40,6 @@ const Skills = {
         {name: "C", level: SkillLevel[4]},
         {name: "C++", level: SkillLevel[3]},
         {name: "Kotlin", level: SkillLevel[2]},
-        {name: "Assembly (Y86-64)", level: SkillLevel[5]},
         {name: "JavaScript", level: SkillLevel[4]},
         {name: "TypeScript", level: SkillLevel[3]},
         {name: "HTML", level: SkillLevel[3]}
@@ -58,10 +57,9 @@ const Skills = {
         {name: "SQLite", level: SkillLevel[3]},
         {name: "SQLAlchemy", level: SkillLevel[2]},
         {name: "Phaser (game engine)", level: SkillLevel[3]},
-        {name: "axum", level: SkillLevel[3]},
         {name: "FastAPI", level: SkillLevel[2]}
     ],
-    OTHERS: [
+    COMPLEMENTARY: [
         {name: "Algorithms and Data Structures", level: SkillLevel[3]},
         {name: "Linux", level: SkillLevel[3]},
         {name: "Windows", level: SkillLevel[4]},
@@ -103,7 +101,7 @@ function show_skills(category: SkillCategory) {
         const button = document.createElement("button");
         button.className = "skill_item";
         button.textContent = skill.name;
-        button.onmouseover = () => show_skill_level(skill);
+        button.onmouseover = () => show_skill_level(category, skill);
 
         // Show the button
         container!.appendChild(button);
@@ -113,18 +111,37 @@ function show_skills(category: SkillCategory) {
 
 
 // Shows the skill level
-function show_skill_level(skill: { name: any; level?: any; }) {
+function show_skill_level(category: SkillCategory, skill: { name: any; level?: any; }) {
     const output = document.getElementById("skill_level");
     const levelIndex = Object.values(SkillLevel).indexOf(skill.level) + 1;
+
+    const skill_icon_name = skill.name.toLowerCase().replaceAll(" ", "-");
+    let skill_icon = `icons/${category.toLowerCase()}/${skill_icon_name}.svg`;
+
+    if (category === "LANGUAGES") {
+        skill_icon = `../flags/${skill_icon_name}_flag.png`
+    }
 
     output!.innerHTML = `
         <div class="skill_level">
             <div class="skill_level_header">
-                <h3>${skill.name}</h3>
-                <span class="skill_badge">${skill.level}</span>
+                <div class="column" id="skill_showcase">
+                    <h3>${skill.name}</h3>
+
+                    <div class="skill_icon_container">
+                        <img src="${skill_icon}" alt="${skill.name}" class="skill_icon">
+                    </div>
+                </div>
+
+                <div class="column" id="experience_level">
+                    <span class="skill_badge">Experience Level</span>
+
+                    <div class="">
+                        <img src="meters/meter_${levelIndex}.png" alt="${skill.level}" class="skill_meter">
+                    </div>
+                </div>
             </div>
 
-            <img src="../../meters/meter_${levelIndex}.png" alt="${skill.level}" class="skill_meter">
         </div>
     `;
 
@@ -140,7 +157,7 @@ function show_skill_level(skill: { name: any; level?: any; }) {
 document.querySelectorAll('.contact_item').forEach(item => {
     const image = item.querySelector("img");
     const originalSrc = image!.src;
-    const hoverSrc = originalSrc.replace(".png", "_hover.png");
+    const hoverSrc = originalSrc.replace(".svg", "_hover.svg");
 
     item.addEventListener('mouseenter', () => {
         image!.src = hoverSrc;
