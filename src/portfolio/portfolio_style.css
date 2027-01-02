@@ -230,11 +230,16 @@ section p {
     text-align: center;
     padding: 12px 20px;
     border-radius: 14px;
-    background: #1e293b;
+    background: #96ded145;
     color: white;
     cursor: pointer;
     transition: all 0.25s ease;
     font-weight: 600;
+}
+
+.skill_item img {
+    width: 48px;
+    height: auto;
 }
 
 .skill_item:hover {
@@ -243,7 +248,7 @@ section p {
 }
 
 .skill_level {
-    width: 600px;
+    width: auto;
     margin: 20px auto;
     padding: 20px;
     background: rgba(255, 255, 255, 0.08);
@@ -251,15 +256,42 @@ section p {
     border-radius: 12px;
 }
 
+.skill_item.selected {
+    border: 2px solid whitesmoke;
+}
+
 .skill_level h3 {
     font-size: 1.4rem;
-    color: whitesmoke;
+    width: 200px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #38bdf8;
+    text-decoration: uppercase;
+    text-align: center;
     margin: 0;
+    position: relative;
+}
+
+.skill_level h3 span {
+    display: inline-block;
+    position: relative;
+}
+
+.skill_level h3 span::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%);
+    width: 100%;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(150deg, rgba(0, 200, 255, 0.6), rgba(0, 255, 200, 0.6));
 }
 
 .skill_level_header {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-evenly;
     align-items: stretch;
 }
 
@@ -275,7 +307,7 @@ section p {
 /* --- Skill showcase --- */
 
 #skill_showcase {
-    flex: 1;
+    flex: 0;
     margin: 0px 20px;
     padding: 10px;
     border-radius: 10px;

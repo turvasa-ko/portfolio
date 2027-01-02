@@ -32,6 +32,7 @@ const SkillLevel = {
     5: "Basics"
 };
 
+
 const Skills = {
     PROGRAMMING_LANGUAGES: [
         {name: "Python", level: SkillLevel[2]},
@@ -56,7 +57,7 @@ const Skills = {
         {name: "PostgreSQL", level: SkillLevel[3]},
         {name: "SQLite", level: SkillLevel[3]},
         {name: "SQLAlchemy", level: SkillLevel[2]},
-        {name: "Phaser (game engine)", level: SkillLevel[3]},
+        {name: "Phaser", level: SkillLevel[3]},
         {name: "FastAPI", level: SkillLevel[2]}
     ],
     COMPLEMENTARY: [
@@ -69,15 +70,27 @@ const Skills = {
 };
 
 type SkillCategory = keyof typeof Skills;
+type Skill = typeof Skills[SkillCategory][number]
 
-function getSkills(category: SkillCategory) {
+function getSkills(category: SkillCategory): Skill[] {
     return Skills[category];
 }
+
+
+let currentSkillCategory: SkillCategory | undefined;
+let currentSkill: Skill | undefined;
 
 
 
 // Shows the skill button and highlights the skill category button
 function show_skills(category: SkillCategory) {
+
+    // Edit only changing container
+    if (currentSkillCategory != undefined) {
+        if (category === currentSkillCategory) {
+            return;
+        }
+    }
 
     // Get and clear the container
     const container = document.getElementById("skill_container");
@@ -94,57 +107,102 @@ function show_skills(category: SkillCategory) {
     document.getElementById(category.toLowerCase() + "_button")!
         .classList.add("selected");
 
+    // Delete previous skill level section
+    document.getElementById("skill_level")!.innerHTML = "";
+
     // Create and show the skill section
-    category_list.forEach((skill: { name: string | null; }) => {
+    category_list.forEach((skill: Skill) => {
 
         // Create a button
         const button = document.createElement("button");
         button.className = "skill_item";
-        button.textContent = skill.name;
-        button.onmouseover = () => show_skill_level(category, skill);
+        button.id = `${skill.name}_skill_item`
+        button.type = "button";
+
+        // Create the image inside the button
+        const img = document.createElement("img");
+        img.src = get_skill_icon_path(category, skill.name!);
+        img.alt = skill.name!;
+
+        // Add the image to the button
+        button.appendChild(img);
+
+        // Create hover effect
+        button.onmouseover = () => get_show_skill_level_func(category, skill)
 
         // Show the button
         container!.appendChild(button);
 
     });
+
+    currentSkillCategory = category;
+}
+
+
+function get_show_skill_level_func(category: SkillCategory, skill: Skill) {
+
+    // Only apply, if the skill is new one
+    if (currentSkill != undefined) {
+        if (currentSkill === skill) {
+            return;
+        }
+    }
+
+    // Hover effect
+    show_skill_level(category, skill);
+
+    // Remove selections
+    document.querySelectorAll(".skill_item")
+        .forEach(skill_level => skill_level.classList.remove("selected"));
+
+    // Add skill selection
+    document.getElementById(`${skill.name}_skill_item`)
+        ?.classList.add("selected");
+
+    currentSkill = skill;
 }
 
 
 // Shows the skill level
-function show_skill_level(category: SkillCategory, skill: { name: any; level?: any; }) {
+function show_skill_level(category: SkillCategory, skill: Skill) {
     const output = document.getElementById("skill_level");
     const levelIndex = Object.values(SkillLevel).indexOf(skill.level) + 1;
-
-    const skill_icon_name = skill.name.toLowerCase().replaceAll(" ", "-");
-    let skill_icon = `icons/${category.toLowerCase()}/${skill_icon_name}.svg`;
-
-    if (category === "LANGUAGES") {
-        skill_icon = `../flags/${skill_icon_name}_flag.png`
-    }
 
     output!.innerHTML = `
         <div class="skill_level">
             <div class="skill_level_header">
                 <div class="column" id="skill_showcase">
-                    <h3>${skill.name}</h3>
+                    <h3><span>${skill.name}</span></h3>
 
                     <div class="skill_icon_container">
-                        <img src="${skill_icon}" alt="${skill.name}" class="skill_icon">
+                        <img src="${get_skill_icon_path(category, skill.name)}" alt="${skill.name}" class="skill_icon">
                     </div>
                 </div>
 
                 <div class="column" id="experience_level">
-                    <span class="skill_badge">Experience Level</span>
+                        <span class="skill_badge">Experience Level</span>
 
-                    <div class="">
-                        <img src="meters/meter_${levelIndex}.png" alt="${skill.level}" class="skill_meter">
-                    </div>
+                        <img src="meters/meter_${levelIndex}.png" 
+                            alt="${skill.level}" class="skill_meter"
+                        >
                 </div>
             </div>
 
         </div>
     `;
 
+}
+
+
+function get_skill_icon_path(category: SkillCategory, skill_name: string) {
+    const skill_icon_name = skill_name.toLowerCase().replaceAll(" ", "-");
+    let skill_icon = `icons/${category.toLowerCase()}/${skill_icon_name}.svg`;
+
+    if (category === "LANGUAGES") {
+        skill_icon = `../flags/${skill_icon_name}_flag.png`
+    }
+
+    return skill_icon
 }
 
 

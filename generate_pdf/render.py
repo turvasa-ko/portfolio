@@ -59,7 +59,7 @@ def add_images_to_header(header_template):
 
     header_template = header_template.replace(
         "PROFILE_PICTURE",
-        image_to_base64("/src/cv/images/young.png")
+        image_to_base64("/src/cv/profile_pictures/young.png")
     )
 
     header_template = header_template.replace(
